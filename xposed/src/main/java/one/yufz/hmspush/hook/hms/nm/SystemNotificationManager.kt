@@ -113,7 +113,7 @@ object SystemNotificationManager {
                     "deleteNotificationChannel",
                     packageName,
                     channelId,
-                    getUserId(AndroidAppHelper.currentApplication())
+                    getUserId()
                 )
             } catch (e: NoSuchMethodError) {
                 XLog.e(TAG, "deleteNotificationChannel signature not found, skipping channel deletion", e)
