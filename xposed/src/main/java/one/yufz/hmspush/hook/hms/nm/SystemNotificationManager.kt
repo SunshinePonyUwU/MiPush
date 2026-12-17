@@ -105,8 +105,16 @@ object SystemNotificationManager {
         packageName: String,
         channelId: String
     ) {
-        XLog.d(TAG, "deleteNotificationChannel() called with: packageName = $packageName, channelId = $channelId")
-        notificationManager.callMethod("deleteNotificationChannel", packageName, channelId)
+        try {
+            notificationManager.callMethod("deleteNotificationChannel", packageName, channelId)
+        } catch (e: NoSuchMethodError) {
+            notificationManager.callMethod(
+                "deleteNotificationChannel",
+                packageName,
+                channelId,
+                getUserId(AndroidAppHelper.currentApplication())
+            )
+        }
     }
 
 
